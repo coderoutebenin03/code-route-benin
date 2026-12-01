@@ -8,32 +8,67 @@
 <link rel="icon" href="icon-192.png">
 <title>Code Route Bénin</title>
 <style>
-:root{--g:#0b7a3b;--y:#fcd116;--r:#e8112d;--bg:#f4f6f4;--c:#fff;--t:#1b1f1b}
+:root{--g:#0b7a3b;--gd:#075c2b;--y:#fcd116;--r:#e8112d;--bg:#f2f5f2;--c:#fff;--t:#1b1f1b;--m:#667}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-body{font-family:system-ui,Arial,sans-serif;background:var(--bg);color:var(--t);min-height:100vh;display:flex;flex-direction:column}
-header{background:var(--g);color:#fff;padding:12px 56px;text-align:center;font-weight:700;font-size:18px;border-bottom:4px solid var(--y);position:relative;min-height:56px;display:flex;align-items:center;justify-content:center}
-#back{position:absolute;left:6px;top:50%;transform:translateY(-50%);width:44px;height:44px;margin:0;padding:0;background:transparent;color:#fff;font-size:28px;line-height:1;border-radius:50%;visibility:hidden}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--t);min-height:100vh;display:flex;flex-direction:column}
+header{background:linear-gradient(135deg,var(--g),var(--gd));color:#fff;padding:12px 56px;text-align:center;font-weight:800;font-size:18px;position:relative;min-height:56px;display:flex;align-items:center;justify-content:center;border-bottom:4px solid var(--y);letter-spacing:.2px}
+#back{position:absolute;left:6px;top:50%;transform:translateY(-50%);width:44px;height:44px;margin:0;padding:0;background:transparent;color:#fff;font-size:28px;line-height:1;border-radius:50%;visibility:hidden;box-shadow:none}
 #back:active{background:#ffffff33}
-main{flex:1;padding:16px;max-width:560px;width:100%;margin:0 auto}
-.card{background:var(--c);border-radius:14px;padding:16px;box-shadow:0 1px 4px #0002;margin-bottom:12px}
-button,a.btn{font:inherit;cursor:pointer;border:0;border-radius:12px;padding:14px;width:100%;margin-bottom:10px;background:var(--g);color:#fff;font-weight:600;font-size:16px;display:block;text-align:center;text-decoration:none}
+main{flex:1;padding:14px;max-width:560px;width:100%;margin:0 auto;padding-bottom:30px}
+.card{background:var(--c);border-radius:16px;padding:16px;box-shadow:0 1px 6px #0000001a;margin-bottom:12px}
+button,a.btn{font:inherit;cursor:pointer;border:0;border-radius:14px;padding:14px;width:100%;margin-bottom:10px;background:var(--g);color:#fff;font-weight:700;font-size:16px;display:block;text-align:center;text-decoration:none}
+button:active{transform:scale(.99)}
 button.sec{background:#fff;color:var(--g);border:2px solid var(--g)}
-button.opt{background:#fff;color:var(--t);border:2px solid #d5dbd5;text-align:left;font-weight:500}
+button.opt{background:#fff;color:var(--t);border:2px solid #d9dfd9;text-align:left;font-weight:500;line-height:1.3}
 button.ok{background:#d9f5e3;border-color:var(--g)}
 button.ko{background:#fde0e3;border-color:var(--r)}
 button.gold{background:var(--y);color:#222}
-.bar{height:8px;background:#dde3dd;border-radius:6px;margin-bottom:12px;overflow:hidden}
+button.ghost{background:transparent;color:var(--m);font-weight:600;font-size:14px}
+button:disabled{opacity:1}
+.hero{background:linear-gradient(135deg,var(--g),#0e9b4a);color:#fff;border-radius:18px;padding:16px;margin-bottom:12px;box-shadow:0 3px 10px #0b7a3b44}
+.hero h2{font-size:18px;margin-bottom:10px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}
+.stats div{background:#ffffff22;border-radius:12px;padding:8px 4px}
+.stats b{display:block;font-size:22px}
+.stats span{font-size:12px;opacity:.9}
+.daily{display:flex;align-items:center;gap:12px;background:#fff8d6;border:2px solid var(--y);border-radius:16px;padding:12px 14px;margin-bottom:12px;cursor:pointer;width:100%;text-align:left;color:var(--t);font-weight:600}
+.daily .ic{font-size:30px}
+.daily small{display:block;font-weight:500;color:var(--m);font-size:13px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.grid .tile:last-child:nth-child(odd){grid-column:1/-1}
+.tile{background:#fff;border-radius:16px;padding:14px 8px;text-align:center;box-shadow:0 1px 6px #0000001a;color:var(--t);font-weight:700;margin:0;font-size:15px;border:0}
+.tile .ic{font-size:30px;display:block;margin-bottom:4px}
+.tile small{display:block;font-weight:500;color:var(--m);font-size:12px;margin-top:3px}
+.line{display:flex;align-items:center;gap:12px;background:#fff;border-radius:14px;padding:14px;box-shadow:0 1px 6px #0000001a;margin-bottom:10px;color:var(--t);font-weight:700;text-align:left;font-size:16px;width:100%;border:0}
+.line .ic{font-size:24px}
+.line small{display:block;font-weight:500;color:var(--m);font-size:12px}
+.line .go{margin-left:auto;color:var(--m);font-size:20px;font-weight:400}
+.tag{background:var(--y);color:#222;border-radius:8px;padding:2px 7px;font-size:11px;font-weight:800;margin-left:6px;vertical-align:middle}
+.cnt{background:var(--r);color:#fff;border-radius:999px;padding:2px 9px;font-size:13px;font-weight:800;margin-left:auto}
+.locked{opacity:.75}
+.bar{height:8px;background:#dde3dd;border-radius:6px;margin:8px 0 12px;overflow:hidden}
 .bar i{display:block;height:100%;background:var(--y);width:0;transition:width .3s}
-.q{font-size:18px;font-weight:600;margin-bottom:14px;line-height:1.35}
+.bar.g i{background:var(--g)}
+.q{font-size:18px;font-weight:700;margin-bottom:14px;line-height:1.35}
 .sign{width:130px;height:130px;margin:0 auto 14px;display:block}
 .sign svg{width:100%;height:100%}
 .exp{background:#fff8d6;border-left:4px solid var(--y);padding:10px;border-radius:8px;margin:8px 0 12px;font-size:15px}
-.big{font-size:44px;font-weight:800;text-align:center;color:var(--g)}
-.muted{color:#667;font-size:14px;text-align:center;margin:6px 0}
+.big{font-size:46px;font-weight:800;text-align:center;color:var(--g)}
+.muted{color:var(--m);font-size:14px;text-align:center;margin:6px 0}
+.row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.row .muted{text-align:left}
+.timer{font-weight:800;color:var(--r);font-size:18px}
+.h1{font-size:20px;font-weight:800;margin:4px 0 12px}
 .pro{background:var(--y);color:#222;border-radius:8px;padding:2px 8px;font-size:12px;font-weight:700;margin-left:6px}
-input{width:100%;padding:12px;border:2px solid #d5dbd5;border-radius:10px;font-size:16px;margin-bottom:10px}
+input{width:100%;padding:12px;border:2px solid #d9dfd9;border-radius:10px;font-size:16px;margin-bottom:10px}
 .sep{border:0;border-top:1px solid #dde3dd;margin:16px 0}
-.note{font-size:13px;color:#667;text-align:center;margin-bottom:10px}
+.note{font-size:13px;color:var(--m);text-align:center;margin-bottom:10px}
+.fiche h3{font-size:17px;margin:14px 0 6px;color:var(--g)}
+.fiche p,.fiche li{font-size:16px;line-height:1.5;margin-bottom:6px}
+.fiche ul{padding-left:20px;margin-bottom:8px}
+.fiche .tip{background:#fff8d6;border-left:4px solid var(--y);padding:10px;border-radius:8px;margin:10px 0}
+.cb{margin-bottom:10px}
+.cb .row{font-size:14px;font-weight:600;margin-bottom:3px}
 </style>
 </head>
 <body>
@@ -50,7 +85,7 @@ const FEDAPAY_ENV = "sandbox";        // "sandbox" = test ; "live" = vrais paiem
 const SANDBOX    = true;              // true = test sans vrai argent ; mets false quand ton compte Kkiapay est validé
 const VERIFY_URL = "";                // (optionnel) adresse d'un serveur qui vérifie le paiement
 const PRO_CODES  = ["ROUTE2026","BENIN-PRO"]; // codes Pro manuels (secours)
-const PASS = 0.8;                     // 80 % pour réussir
+const PASS = 0.7;                     // 70 % = 14/20 (barème officiel de l'examen)
 /* =============================================== */
 
 /* ---------- Panneaux dessinés (SVG) ---------- */
@@ -195,86 +230,460 @@ const Q=[
 [3,"Une victime ne réagit plus et ne respire plus :",["J'alerte les secours et je fais les gestes de secours si je sais","Je m'enfuis","Je lui donne à boire"],0,"Chaque minute compte : alerter et agir."],
 [3,"Si un véhicule prend feu :",["J'évacue tout le monde et je m'éloigne, puis j'alerte","J'ouvre le capot","Je reste dedans"],0,"La priorité est de sauver les personnes."],
 [3,"Devant une route inondée dont on ignore la profondeur :",["Je ne traverse pas","Je traverse vite","J'accélère"],0,"L'eau peut emporter un véhicule en quelques secondes."],
-[3,"Les signes de fatigue au volant sont :",["Bâillements, paupières lourdes, perte d'attention : il faut faire une pause","Plus de concentration","Aucun signe"],0,"Arrête-toi dès les premiers signes pour te reposer."]
+[3,"Les signes de fatigue au volant sont :",["Bâillements, paupières lourdes, perte d'attention : il faut faire une pause","Plus de concentration","Aucun signe"],0,"Arrête-toi dès les premiers signes pour te reposer."],
+/* ----- Questions tirées du guide « Code de la route du Bénin » (édition 2026) ----- */
+/* Permis & examen */
+[4,"Quel organisme est chargé du permis de conduire et des examens au Bénin ?",["Le Ministère de la Santé","L'ANaTT","La Mairie de Cotonou"],1,"L'Agence Nationale des Transports Terrestres (ANaTT) organise les examens et délivre le permis."],
+[4,"Quelle est la note minimale pour réussir l'examen théorique du Code ?",["10/20","12/20","14/20"],2,"Depuis la réforme, il faut au moins 14/20."],
+[4,"Combien d'heures de cours théoriques sont exigées avant l'examen du Code ?",["20 heures","60 heures","100 heures"],1,"Le tronc commun comprend 60 heures de cours théoriques et 30 heures de conduite."],
+[4,"Combien d'heures de conduite pratique comprend le tronc commun ?",["10 heures","30 heures","60 heures"],1,"Tronc commun : 60 heures de théorie et 30 heures de conduite."],
+[4,"Combien de temps l'attestation de réussite au Code reste-t-elle valable ?",["3 mois","12 mois","Indéfiniment"],1,"Passé 12 mois sans réussir la pratique, il faut repasser le Code."],
+[4,"En moyenne, combien de questions comporte l'examen théorique ?",["5 à 10 questions","20 à 30 questions","100 questions"],1,"L'épreuve compte 20 à 30 questions à choix multiples (QCM)."],
+[4,"Combien de temps dure en général l'examen théorique ?",["Entre 5 et 10 minutes","Entre 30 et 45 minutes","Plus de 3 heures"],1,"L'épreuve dure entre 30 et 45 minutes."],
+[4,"Comment se déroule l'examen théorique aujourd'hui ?",["Sur papier uniquement","Sur tablette ou smartphone, dans un centre agréé","Par téléphone, depuis la maison"],1,"L'examen est dématérialisé et le résultat s'affiche immédiatement."],
+[4,"En cas d'échec au Code, le délai minimum avant de repasser est de :",["Deux semaines","Six mois","Un an"],0,"Le délai minimum est de deux semaines."],
+[4,"Quel âge minimum faut-il pour le permis de catégorie B (voitures) ?",["16 ans","18 ans","21 ans"],1,"Pour les catégories A et B, l'âge minimum est de 18 ans."],
+[4,"La catégorie A du permis concerne :",["Les motos et engins à deux ou trois roues","Les poids lourds","Les bus et les cars"],0,"A : motos et engins à deux ou trois roues."],
+[4,"Le permis de catégorie C (poids lourds) exige d'être déjà titulaire du permis :",["Aucun autre permis","A","B"],2,"Pour C, D et E : 21 ans et déjà titulaire du permis B."],
+[4,"La catégorie D du permis concerne :",["Le transport en commun (bus, cars)","Les véhicules avec remorque","Les motos"],0,"D : transport en commun. E : véhicules avec remorque."],
+[4,"Le permis biométrique au Bénin est valable au maximum :",["À vie","15 ans pour les catégories A et B","5 ans pour toutes les catégories"],1,"Il n'y a plus de permis à vie depuis le permis biométrique (décembre 2022)."],
+[4,"Après la réussite du Code, la formation pratique minimale est de :",["10 heures","120 heures ou six mois de conduite effective","500 heures"],1,"Le candidat reçoit une attestation provisoire puis suit au moins six mois ou 120 heures de conduite."],
+[4,"La visite médicale pour le permis de conduire est :",["Facultative","Obligatoire","Réservée aux plus de 60 ans"],1,"Le certificat médical fait partie du dossier à fournir."],
+[4,"L'inscription pour passer le permis se fait obligatoirement :",["Où l'on veut","Via une auto-école agréée par l'ANaTT","Directement à la mairie"],1,"L'inscription via une auto-école agréée par l'ANaTT est obligatoire."],
+[4,"Une attestation de formation délivrée par l'auto-école est-elle exigée dans le dossier ?",["Non, jamais","Oui, elle fait partie du dossier à fournir","Uniquement pour le permis A"],1,"Elle fait partie des pièces du dossier ANaTT."],
+[4,"Le jour de l'examen, pour chaque question, il faut :",["Répondre très vite sans lire","Lire la question et toutes les propositions en entier","Choisir toujours la première réponse"],1,"Ne te précipite pas : tu disposes de 30 à 45 minutes pour 20 à 30 questions."],
+[4,"Les permis biométriques des autres pays de la CEDEAO sont reconnus au Bénin :",["Pour les séjours temporaires","Jamais","Uniquement pour les motos"],0,"Ils sont reconnus pour les séjours temporaires, sans obligation immédiate de conversion."],
+/* Priorités */
+[1,"À l'entrée d'un rond-point signalé par un « Cédez le passage », vous devez :",["Vous engager en priorité","Laisser passer les véhicules déjà engagés dans l'anneau","Vous arrêter obligatoirement même si la voie est libre"],1,"Les véhicules déjà engagés dans le rond-point sont prioritaires."],
+[1,"Dans un rond-point, le clignotant est obligatoire :",["Seulement la nuit","Pour tout changement de voie et à la sortie","Jamais"],1,"On signale tout changement de voie ainsi que la sortie."],
+[1,"À la sortie d'un rond-point, un passage pour piétons ou une piste cyclable croise votre trajectoire :",["Vous passez en premier","Les piétons et cyclistes restent prioritaires","Vous klaxonnez pour passer"],1,"Ils restent prioritaires : ralentis et laisse-les passer."],
+[1,"En cas de contradiction entre plusieurs indications, laquelle passe en premier ?",["Les gestes de l'agent de circulation","Le marquage au sol","La priorité à droite"],0,"Ordre : agent, feux, panneaux, marquage au sol, puis priorité à droite."],
+[1,"Parmi ces indications, laquelle passe en dernier ?",["Les feux tricolores","La règle générale de la priorité à droite","Les panneaux"],1,"La priorité à droite est la règle par défaut, quand il n'y a ni agent, ni feu, ni panneau."],
+[1,"Un passage pour piétons est prioritaire :",["Seulement s'il y a un feu","Qu'il soit signalé ou non par un feu","Seulement aux heures de pointe"],1,"Le passage pour piétons est toujours prioritaire pour les piétons engagés."],
+[1,"Sur une route étroite, en cas de croisement difficile, vous devez :",["Accélérer pour passer en premier","Serrer à droite et ralentir, céder si nécessaire","Klaxonner et forcer le passage"],1,"Chaque conducteur serre à droite et réduit sa vitesse."],
+[1,"Un panneau « intersection avec route non prioritaire » annonce :",["Que vous devez vous arrêter","Un carrefour où vous restez prioritaire","Une route fermée"],1,"Vous restez prioritaire à ce carrefour, mais restez vigilant."],
+[1,"Un feu rouge clignotant (souvent à un passage à niveau) impose :",["De passer vite","L'arrêt obligatoire","De ralentir seulement"],1,"Rouge clignotant = arrêt obligatoire."],
+[1,"Un feu jaune clignotant signifie :",["S'arrêter obligatoirement","Passer avec une prudence renforcée","Accélérer"],1,"Passage autorisé, avec prudence renforcée."],
+[1,"Le panneau « route prioritaire » (losange jaune) vous donne la priorité :",["Jusqu'au panneau de fin de priorité","Sur toute la route sans exception","Seulement la nuit"],0,"Elle dure jusqu'au panneau de fin de priorité."],
+/* Panneaux */
+[0,"Les panneaux d'indication (type C) ont une forme :",["Carrée ou rectangulaire, fond bleu ou vert","Triangulaire à liseré rouge","Octogonale rouge"],0,"Ils informent (direction, parking, hôpital…) sans imposer d'obligation directe."],
+[0,"Un panneau de « fin de prescription » annonce :",["Un danger","La fin d'une interdiction ou d'une obligation précédente","Un parking"],1,"Il signale que l'interdiction ou l'obligation précédente se termine."],
+[0,"Un marquage en damier (zébras) au sol signifie :",["Zone d'arrêt et de stationnement interdits","Zone de dépassement autorisé","Parking gratuit"],0,"Les zébras ou le damier marquent une zone où l'arrêt et le stationnement sont interdits."],
+[0,"Une ligne mixte (continue + discontinue) impose de respecter :",["Toujours la ligne discontinue","La ligne du côté où l'on circule","Aucune règle particulière"],1,"On respecte la ligne qui se trouve de son côté."],
+[0,"Les panneaux de danger annoncent notamment :",["Un virage, une intersection, un passage piéton, une école","Un parking ou un hôpital","La fin de la route"],0,"Triangle à liseré rouge : danger, vigilance et vitesse réduite."],
+[0,"Les panneaux de limitation de vitesse appartiennent à quelle famille ?",["Interdiction (ronds, liseré rouge)","Indication (carrés bleus)","Danger (triangles)"],0,"Type B : ronds, fond blanc, chiffre noir, liseré rouge."],
+[0,"Quand un panneau de limitation de vitesse est en place :",["Il prévaut sur toute règle générale","On peut l'ignorer en agglomération","Il ne compte que la nuit"],0,"Le panneau en place prévaut toujours sur les repères généraux."],
+/* Règles */
+[2,"La règle des « deux secondes » sert à évaluer :",["Le temps de chargement d'un véhicule","La distance de sécurité avec le véhicule qui précède","La durée maximale de stationnement"],1,"On compte au moins deux secondes d'écart, et davantage sous la pluie ou la nuit."],
+[2,"La distance de freinage augmente fortement avec :",["La couleur du véhicule","La vitesse","Le nombre de portières"],1,"Elle augmente avec le carré de la vitesse."],
+[2,"Un véhicule chargé freine :",["Mieux","Moins bien","Exactement pareil"],1,"La charge du véhicule allonge la distance de freinage."],
+[2,"Près d'une école ou d'un marché, il faut :",["Garder la même vitesse","Réduire fortement sa vitesse et redoubler de vigilance","Accélérer pour dégager vite"],1,"Zones scolaires et marchés : vitesse fortement réduite, vigilance maximale."],
+[2,"Dépasser à l'approche d'une intersection est :",["Autorisé si aucun panneau ne l'interdit","Interdit","Autorisé de nuit"],1,"Ne jamais dépasser à l'approche d'une intersection, d'un passage piéton ou d'un sommet de côte."],
+[2,"Pour dépasser un deux-roues, il faut :",["Le frôler","Laisser un écart de sécurité suffisant","Klaxonner fort"],1,"Le dépassement des deux-roues se fait avec un écart de sécurité suffisant."],
+[2,"Pendant un dépassement, le clignotant doit être utilisé :",["Seulement avant","Avant et après la manœuvre","Jamais"],1,"On signale son intention avant et après la manœuvre."],
+[2,"Quelle est la différence entre l'arrêt et le stationnement ?",["Aucune","L'arrêt est temporaire (conducteur à bord ou à proximité), le stationnement est prolongé (conducteur absent)","L'arrêt dure plus longtemps"],1,"Arrêt : immobilisation temporaire. Stationnement : immobilisation prolongée, conducteur absent."],
+[2,"Le stationnement est interdit à moins de quelle distance avant un passage pour piétons ?",["1 mètre","5 mètres","50 mètres"],1,"Il est interdit sur le passage piéton ou à moins de 5 mètres avant celui-ci."],
+[2,"Pour stationner en sécurité, il faut :",["Se garer au milieu de la route","Serrer le bord de la chaussée, couper le moteur et mettre le frein à main","Laisser le moteur tourner"],1,"Serrer le bord, couper le moteur, frein à main, ne gêner personne."],
+[2,"Stationner devant une entrée carrossable (garage, portail) est interdit :",["Sauf autorisation","Même avec autorisation","Ce n'est pas interdit"],0,"C'est interdit, sauf autorisation."],
+[2,"Le triangle de présignalisation sert à :",["Décorer le véhicule","Signaler un véhicule à l'arrêt ou en panne","Indiquer une limitation de vitesse"],1,"Il prévient les autres usagers qu'un véhicule est arrêté ou en panne."],
+/* Sécurité */
+[3,"Le port de la ceinture de sécurité concerne :",["Seulement les trajets longs","Tous les trajets, y compris les courts","Seulement hors agglomération"],1,"La ceinture est obligatoire pour tous les trajets."],
+[3,"La ceinture est obligatoire pour les passagers :",["À l'avant seulement","À l'avant comme à l'arrière, lorsqu'elle est disponible","Jamais à l'arrière"],1,"Conducteur et tous les passagers, à l'avant comme à l'arrière."],
+[3,"La conduite sous l'emprise de l'alcool expose à :",["Un simple avertissement","Une amende et une possible suspension du permis","Aucune sanction si le trajet est court"],1,"Amende et suspension, avec aggravation en cas d'accident."],
+[3,"Face aux taxis-motos (zémidjans), il faut :",["Les serrer de près","Garder une distance latérale suffisante lors d'un dépassement","Klaxonner sans arrêt"],1,"Ils sont nombreux et parfois imprévisibles : garde de la distance."],
+[3,"En présence de cyclistes, il faut :",["Leur laisser l'espace nécessaire sur la chaussée","Les serrer","Les ignorer"],0,"Les cyclistes doivent disposer de l'espace nécessaire."],
+[3,"En cas d'accident, peut-on quitter les lieux avant l'établissement du constat ?",["Oui, vite","Non, sauf nécessité d'évacuation d'urgence","Seulement la nuit"],1,"On ne quitte pas les lieux avant le constat, sauf évacuation d'urgence."],
+[3,"Le défaut d'assurance ou de visite technique est :",["Une infraction","Sans conséquence","Toléré en ville"],0,"C'est une infraction liée au véhicule et aux documents."],
+[3,"Les infractions les plus graves ou répétées peuvent entraîner :",["Rien de plus qu'une amende","La suspension voire le retrait du permis, et des poursuites en cas d'accident corporel","Un simple rappel"],1,"Au-delà des amendes : suspension, retrait du permis, poursuites pénales."],
+[3,"Qu'est-ce qui allonge fortement le temps de réaction du conducteur ?",["La fatigue, l'alcool, le téléphone","Seulement la pluie","La couleur de la voiture"],0,"Fatigue, alcool et téléphone allongent fortement le temps de réaction."],
+[3,"Le gilet réfléchissant et le triangle de présignalisation sont :",["Inutiles","Recommandés, voire exigés, à bord pour une panne ou un accident","Réservés aux camions"],1,"Ils servent à signaler et protéger en cas de panne ou d'accident."]
 ];
-const CATS=["Panneaux","Priorités","Règles de conduite","Sécurité & secours"];
+const CATS=["Panneaux","Priorités","Règles de conduite","Sécurité & secours","Permis & examen"];
 
-/* ---------- Utilitaires ---------- */
+/* ---------- Outils ---------- */
 const $=s=>document.querySelector(s), app=$("#app");
 const ls={get(k,d){try{const v=localStorage.getItem(k);return v===null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
-let isPro=ls.get("pro",false), best=ls.get("best",{});
+const dayStr=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+const today=()=>dayStr(new Date());
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
-let run=null, screen="home", pushed=false;
+const fmt=s=>String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0");
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+let isPro=ls.get("pro",false), best=ls.get("best",{});
+let st=ls.get("st",{a:0,c:0,cat:{},last:"",streak:0,daily:""});
+let wrong=ls.get("wrong",[]);
+const save=()=>{ls.set("st",st);ls.set("wrong",wrong)};
+let run=null, screen="home", pushed=false, tmr=null;
+const ICONS=["🪧","🚦","📘","🚑","🪪"];
+
+/* ---------- Fiches de révision ---------- */
+const FICHES=[
+{t:"L'examen théorique : format et barème",free:true,ic:"🎓",h:`
+<h3>Le format de l'épreuve</h3><ul>
+<li>Examen <b>numérique</b> : sur tablette ou smartphone, dans un centre agréé.</li>
+<li><b>20 à 30 questions</b> à choix multiples (QCM).</li>
+<li>Durée : <b>30 à 45 minutes</b>.</li>
+<li>Note minimale : <b>14/20</b>.</li>
+<li>Le résultat s'affiche tout de suite.</li>
+<li>En cas d'échec : au moins <b>deux semaines</b> avant de repasser.</li></ul>
+<h3>Après le Code</h3><ul>
+<li>Tu reçois une attestation provisoire, valable <b>12 mois</b>.</li>
+<li>Ensuite : au moins <b>6 mois ou 120 heures</b> de conduite avant l'épreuve pratique finale (note minimale 14/20), évaluée en circulation réelle.</li></ul>
+<div class="tip">💡 Le jour J : lis chaque question et toutes les réponses en entier, ne te précipite pas, et en cas de doute reviens à la logique de la règle plutôt que de deviner.</div>`},
+{t:"Le permis au Bénin : catégories et âges",free:true,ic:"🪪",h:`
+<h3>Les catégories</h3><ul>
+<li><b>A</b> : motos et engins à deux ou trois roues, <b>18 ans</b>.</li>
+<li><b>B</b> : véhicules légers (voitures), <b>18 ans</b>.</li>
+<li><b>C</b> : poids lourds, <b>21 ans</b>, déjà titulaire du permis B.</li>
+<li><b>D</b> : transport en commun (bus, cars), <b>21 ans</b>, déjà titulaire du permis B.</li>
+<li><b>E</b> : véhicules avec remorque, <b>21 ans</b>, déjà titulaire du permis B.</li></ul>
+<h3>À savoir</h3><ul>
+<li>Organisme responsable : l'<b>ANaTT</b>.</li>
+<li>Tronc commun obligatoire : <b>60 h de théorie + 30 h de conduite</b>.</li>
+<li>Permis biométrique depuis décembre 2022 : validité maximale de <b>15 ans</b> pour A et B (parfois 10 ans selon l'âge). Plus de permis à vie.</li>
+<li>Les permis biométriques de la CEDEAO sont reconnus pour les séjours temporaires.</li></ul>`},
+{t:"Les panneaux : formes et couleurs",free:true,ic:"🪧",h:`
+<h3>Les familles de panneaux</h3><ul>
+<li><b>Danger (type A)</b> : triangle, fond blanc, liseré rouge.</li>
+<li><b>Interdiction</b> : rond, fond blanc, liseré rouge (sens interdit, interdiction de dépasser, limitation de vitesse).</li>
+<li><b>Obligation</b> : rond à fond bleu (direction obligatoire, piste cyclable obligatoire).</li>
+<li><b>Fin de prescription</b> : annonce la fin d'une interdiction ou d'une obligation.</li>
+<li><b>STOP</b> : octogone rouge, arrêt absolu puis céder le passage.</li>
+<li><b>Cédez le passage</b> : triangle pointe en bas.</li>
+<li><b>Route prioritaire</b> : losange jaune, jusqu'au panneau de fin de priorité.</li>
+<li><b>Indication (type C)</b> : carré ou rectangle, fond bleu ou vert (parking, hôpital, station-service, passage piéton…).</li></ul>
+<div class="tip">💡 Astuce : rouge = attention ou interdit, bleu = obligation ou information.</div>`},
+{t:"La priorité à droite",free:true,ic:"➡️",h:`
+<h3>La règle par défaut</h3>
+<p>En l'absence de tout panneau, de feu ou d'agent, la <b>priorité à droite</b> s'applique à toute intersection : le véhicule qui arrive de ta droite passe en premier.</p>
+<h3>Les exceptions</h3><ul>
+<li>Un panneau STOP ou « Cédez le passage » change la règle.</li>
+<li>Un agent de circulation ou un feu passe avant.</li>
+<li>Les véhicules prioritaires (ambulance, police, pompiers avec sirène) : on les laisse passer.</li>
+<li>Celui qui sort d'un chemin privé cède aux usagers de la route.</li></ul>
+<div class="tip">💡 En cas de doute, ralentis et laisse passer : mieux vaut perdre 5 secondes qu'avoir un accident.</div>`},
+{t:"L'ordre de priorité et les ronds-points",free:false,ic:"🔄",h:`
+<h3>Quand les indications se contredisent</h3>
+<p>Il faut respecter cet ordre :</p><ul>
+<li><b>1.</b> Les gestes de l'agent de circulation (ils priment sur tout).</li>
+<li><b>2.</b> Les feux tricolores.</li>
+<li><b>3.</b> Les panneaux.</li>
+<li><b>4.</b> Le marquage au sol.</li>
+<li><b>5.</b> La priorité à droite.</li></ul>
+<h3>Les ronds-points</h3><ul>
+<li>L'entrée est signalée par un STOP ou un « Cédez le passage » : on laisse la priorité aux véhicules <b>déjà engagés</b> dans l'anneau.</li>
+<li>Clignotant obligatoire pour tout changement de voie et à la sortie.</li>
+<li>À la sortie, les piétons et cyclistes qui croisent ta trajectoire restent prioritaires.</li></ul>
+<h3>Le croisement</h3>
+<p>Sur une route étroite, chacun serre à droite et réduit sa vitesse.</p>`},
+{t:"Les feux tricolores",free:false,ic:"🚦",h:`
+<h3>Les signaux</h3><ul>
+<li><b>Rouge fixe</b> : arrêt obligatoire avant la ligne d'effet des feux.</li>
+<li><b>Rouge clignotant</b> : arrêt obligatoire (souvent aux passages à niveau).</li>
+<li><b>Orange fixe</b> : on s'arrête, sauf si l'arrêt est impossible en sécurité.</li>
+<li><b>Vert</b> : passage autorisé si la voie est dégagée.</li>
+<li><b>Jaune clignotant</b> : passage autorisé avec prudence renforcée.</li></ul>
+<div class="tip">💡 Si le feu est en panne, applique la priorité à droite avec prudence.</div>`},
+{t:"Le marquage au sol",free:false,ic:"〰️",h:`
+<h3>Les lignes et marques</h3><ul>
+<li><b>Ligne continue</b> : dépassement et franchissement interdits.</li>
+<li><b>Ligne discontinue</b> : dépassement autorisé si la visibilité le permet.</li>
+<li><b>Ligne mixte</b> : on respecte la ligne du côté où l'on circule.</li>
+<li><b>Passage piéton (bandes blanches)</b> : priorité systématique aux piétons engagés.</li>
+<li><b>Damier / zébras</b> : zone où l'arrêt et le stationnement sont interdits.</li>
+<li><b>Flèches</b> : direction à suivre sur la voie.</li></ul>`},
+{t:"Dépasser en sécurité",free:false,ic:"🚗",h:`
+<h3>Avant de dépasser</h3><ul>
+<li>Vérifie qu'il n'y a pas de ligne continue et que la visibilité est suffisante.</li>
+<li>Signale ton intention avec le clignotant, <b>avant et après</b> la manœuvre.</li>
+<li>Laisse un écart de sécurité suffisant, surtout avec les deux-roues.</li></ul>
+<h3>Ne jamais dépasser</h3><ul>
+<li>À l'approche d'une intersection.</li>
+<li>À l'approche d'un passage pour piétons.</li>
+<li>À l'approche d'un sommet de côte.</li>
+<li>Sur une ligne continue.</li></ul>`},
+{t:"Distance de sécurité et freinage",free:false,ic:"📏",h:`
+<h3>La distance de sécurité</h3>
+<p>C'est l'espace à garder avec le véhicule qui précède pour pouvoir s'arrêter sans le heurter. Règle simple : compte <b>au moins 2 secondes</b> d'écart, et davantage sous la pluie ou la nuit.</p>
+<h3>Ce qui allonge la distance de freinage</h3><ul>
+<li>Le temps de réaction (fatigue, alcool, téléphone).</li>
+<li>Les pneus et les freins en mauvais état.</li>
+<li>La chaussée mouillée ou sablonneuse.</li>
+<li>La charge du véhicule : un véhicule chargé freine moins bien.</li>
+<li>La vitesse : la distance augmente avec le <b>carré</b> de la vitesse.</li></ul>
+<div class="tip">💡 Zone scolaire ou marché : vitesse fortement réduite. Pluie ou nuit : toujours plus lent qu'en conditions normales.</div>`},
+{t:"Arrêt et stationnement",free:false,ic:"🅿️",h:`
+<h3>La différence</h3><ul>
+<li><b>Arrêt</b> : immobilisation temporaire, conducteur à bord ou à proximité (monter ou descendre des passagers, chargement rapide).</li>
+<li><b>Stationnement</b> : immobilisation prolongée, conducteur absent ou éloigné.</li></ul>
+<h3>Les interdictions courantes</h3><ul>
+<li>Sur un passage piéton ou à moins de <b>5 mètres</b> avant celui-ci.</li>
+<li>À un carrefour ou près d'une intersection.</li>
+<li>Sur une ligne continue ou une zone en damier / zébras.</li>
+<li>Devant une entrée carrossable (garage, portail), sauf autorisation.</li>
+<li>Sur un trottoir, une piste cyclable ou un emplacement réservé.</li>
+<li>Près d'un STOP, d'un feu ou d'un signal si cela masque la visibilité.</li></ul>
+<h3>Stationner en sécurité</h3><ul>
+<li>Serrer le bord de la chaussée.</li>
+<li>Couper le moteur et mettre le frein à main.</li>
+<li>Ne gêner personne, surtout pas les piétons.</li>
+<li>En cas d'arrêt d'urgence hors agglomération : feux de détresse et triangle si possible.</li></ul>`},
+{t:"Partager la route avec les usagers vulnérables",free:false,ic:"🛵",h:`
+<h3>Au Bénin, la route est partagée</h3>
+<p>Voitures, camions, taxis-motos (zémidjans) et piétons circulent sur les mêmes axes.</p><ul>
+<li><b>Piétons</b> : vigilance renforcée aux abords des marchés, des écoles et des arrêts de transport en commun.</li>
+<li><b>Motos et taxis-motos</b> : nombreux et parfois imprévisibles, garde une distance latérale suffisante en dépassant.</li>
+<li><b>Cyclistes</b> : laisse-leur l'espace nécessaire sur la chaussée.</li></ul>
+<div class="tip">💡 La sécurité routière repose sur la connaissance du Code et sur l'attitude : anticipation, courtoisie et respect des distances.</div>`},
+{t:"Alcool, fatigue et téléphone",free:false,ic:"📵",h:`
+<h3>Les comportements à proscrire</h3><ul>
+<li><b>Alcool</b> ou substances qui altèrent la vigilance.</li>
+<li><b>Téléphone tenu en main</b> en conduisant.</li>
+<li><b>Fatigue avancée</b> : on s'arrête et on se repose.</li>
+<li><b>Surcharge</b> : transporter plus de passagers que la capacité autorisée.</li>
+<li><b>Ignorer</b> l'agent de circulation ou la signalisation.</li></ul>
+<div class="tip">💡 Fatigue, alcool et téléphone allongent fortement le temps de réaction.</div>`},
+{t:"Casque et ceinture",free:false,ic:"⛑️",h:`
+<h3>Ceinture</h3><ul>
+<li>Obligatoire pour le conducteur et <b>tous</b> les passagers, à l'avant comme à l'arrière lorsqu'elle est disponible.</li>
+<li>Elle concerne tous les trajets, même courts.</li></ul>
+<h3>Casque</h3><ul>
+<li>Obligatoire pour le conducteur <b>et</b> le passager de tout deux-roues motorisé.</li></ul>
+<h3>Équipements à bord</h3><ul>
+<li>Le triangle de présignalisation et le gilet réfléchissant sont recommandés, voire exigés.</li></ul>`},
+{t:"Que faire en cas d'accident",free:false,ic:"🚑",h:`
+<h3>Protéger – Alerter – Secourir</h3><ul>
+<li><b>Protéger</b> les lieux : feux de détresse, triangle si possible.</li>
+<li><b>Alerter</b> les secours et, le cas échéant, les forces de l'ordre.</li>
+<li><b>Secourir</b> : aider les blessés sans les déplacer, sauf danger immédiat.</li>
+<li>Ne pas quitter les lieux avant l'établissement du constat, sauf évacuation d'urgence.</li></ul>
+<div class="tip">💡 Ne donne pas à boire à un blessé grave.</div>`},
+{t:"Infractions et sanctions",free:false,ic:"⚖️",h:`
+<h3>Liées à la conduite</h3><ul>
+<li>Excès de vitesse : amende, voire suspension du permis si dépassement important ou récidive.</li>
+<li>Alcool : amende et suspension, avec aggravation en cas d'accident.</li>
+<li>Défaut de ceinture ou de casque : amende.</li>
+<li>Téléphone au volant : amende.</li></ul>
+<h3>Liées au véhicule et aux documents</h3><ul>
+<li>Conduite sans permis valide ou avec un permis inadapté à la catégorie du véhicule.</li>
+<li>Défaut d'assurance ou de visite technique.</li>
+<li>Véhicule en mauvais état (freins, éclairage, pneus).</li></ul>
+<h3>Le principe</h3>
+<p>Les infractions les plus graves ou répétées peuvent entraîner la <b>suspension</b>, voire le <b>retrait</b> du permis, et des poursuites pénales en cas d'accident corporel.</p>`},
+{t:"Les documents et l'état du véhicule",free:false,ic:"📄",h:`
+<h3>Les documents</h3><ul>
+<li>Un <b>permis valide</b> pour la catégorie du véhicule.</li>
+<li>L'<b>assurance</b> en cours de validité.</li>
+<li>La <b>visite technique</b> à jour : elle contrôle freins, feux, pneus…</li></ul>
+<h3>Le tour rapide avant de partir</h3><ul>
+<li><b>Pneus</b> : pas lisses, bien gonflés.</li>
+<li><b>Freins</b> : la pédale doit être ferme.</li>
+<li><b>Feux et clignotants</b> : tous fonctionnent.</li>
+<li><b>Rétroviseurs</b> : bien réglés.</li></ul>`},
+{t:"Dossier et démarches pour le permis",free:false,ic:"🗂️",h:`
+<h3>Le dossier à fournir</h3><ul>
+<li>Copie de la carte d'identité ou du passeport.</li>
+<li>Certificat de résidence.</li>
+<li>Certificat médical (visite médicale obligatoire).</li>
+<li>2 photos d'identité récentes.</li>
+<li>Attestation de formation délivrée par l'auto-école.</li>
+<li>Inscription obligatoire via une auto-école <b>agréée par l'ANaTT</b>.</li></ul>
+<h3>Bien choisir son auto-école</h3><ul>
+<li>Vérifie l'agrément de l'ANaTT.</li>
+<li>Nombre d'heures réellement dispensées (60 h théorie / 30 h pratique minimum).</li>
+<li>Supports, tests blancs, véhicules et moniteurs disponibles.</li>
+<li>Tarifs et paiement échelonné éventuel : demande un devis détaillé.</li></ul>`},
+{t:"Méthode de révision sur 4 semaines",free:false,ic:"🗓️",h:`
+<h3>Le planning</h3><ul>
+<li><b>Semaine 1</b> : lire le manuel officiel une première fois, suivre les cours théoriques.</li>
+<li><b>Semaine 2</b> : reprendre chapitre par chapitre (signalisation, priorités, vitesse) et refaire les exercices de l'auto-école.</li>
+<li><b>Semaine 3</b> : multiplier les tests blancs, repérer ses points faibles.</li>
+<li><b>Semaine 4</b> : réviser ses points faibles et faire des simulations d'examen avec le temps limité.</li></ul>
+<h3>Les bonnes pratiques</h3><ul>
+<li>Réviser par petites sessions régulières plutôt que la veille.</li>
+<li>Comprendre le « pourquoi » des règles, pas seulement les mémoriser.</li>
+<li>Réviser en groupe pour confronter ses réponses.</li>
+<li>Bien se reposer la veille de l'examen.</li></ul>
+<div class="tip">💡 Utilise « Revoir mes erreurs » et « Examen chronométré » de l'app pour les semaines 3 et 4.</div>`}
+];
+
+/* ---------- Progression ---------- */
+function record(x,ok){
+  st.a++; if(ok)st.c++;
+  const c=st.cat[x.cat]=st.cat[x.cat]||[0,0]; c[0]++; if(ok)c[1]++;
+  const t=today();
+  if(st.last!==t){
+    const y=dayStr(new Date(Date.now()-864e5));
+    st.streak=(st.last===y)?st.streak+1:1; st.last=t;
+  }
+  if(ok)wrong=wrong.filter(i=>i!==x.i); else if(!wrong.includes(x.i))wrong.push(x.i);
+  save();
+}
+const pctOf=(a,c)=>a?Math.round(c/a*100):null;
 
 /* ---------- Navigation (flèche ← et bouton retour Android) ---------- */
+const keepState=()=>{try{history.pushState({s:1},"")}catch(e){}};
 function setScreen(s){
   screen=s; $("#back").style.visibility=s==="home"?"hidden":"visible";
-  if(s!=="home"&&!pushed){try{history.pushState({s:1},"");pushed=true}catch(e){}}
+  if(s!=="home"&&!pushed){keepState();pushed=true}
 }
+function stopTimer(){if(tmr){clearInterval(tmr);tmr=null}}
 function goHome(fromPop){
-  screen="home"; run=null; $("#back").style.visibility="hidden";
+  stopTimer(); screen="home"; run=null; $("#back").style.visibility="hidden";
   if(!fromPop&&pushed){pushed=false;try{history.back()}catch(e){}} else pushed=false;
   home();
 }
-function askLeave(){return screen!=="quiz"||confirm("Quitter l'examen ? Ta progression sera perdue.")}
-$("#back").onclick=()=>{if(askLeave())goHome(false)};
+const leaveOk=()=>screen!=="quiz"||confirm("Quitter ? Ta progression sera perdue.");
+$("#back").onclick=()=>{
+  if(screen==="fiche"){fiches();return}
+  if(leaveOk())goHome(false);
+};
 window.addEventListener("popstate",()=>{
   if(screen==="home")return;
-  if(!askLeave()){try{history.pushState({s:1},"")}catch(e){}return}
+  if(screen==="fiche"){keepState();fiches();return}
+  if(!leaveOk()){keepState();return}
   goHome(true);
 });
 
-/* ---------- Écrans ---------- */
-function pool(cat){
-  let all=Q.map((q,i)=>({i,cat:q[0],q:q[1],o:q[2],a:q[3],e:q[4],s:q[5]}));
-  if(!isPro) all=all.filter(x=>x.i%5===0);
-  return cat==null?all:all.filter(x=>x.cat===cat);
-}
+/* ---------- Questions ---------- */
+const allQ=()=>Q.map((q,i)=>({i,cat:q[0],q:q[1],o:q[2],a:q[3],e:q[4],s:q[5]}));
+const avail=()=>isPro?allQ():allQ().filter(x=>x.i%5===0);
+const lock=msg=>{alert(msg+"\nPasse à la version Pro pour en profiter.");proScreen()};
+
+/* ---------- Accueil ---------- */
 function home(){
   setScreen("home");
-  const total=Q.length, free=Math.ceil(total/5), n=Math.min(20,pool().length);
-  app.innerHTML=`<div class="card"><div class="muted">Prépare ton examen du Code de la route</div>
-  <div class="muted">${isPro?"Version Pro ✅ — "+total+" questions":"Version gratuite — "+free+" questions sur "+total}</div></div>
-  <button id="ex">📝 Examen blanc (${n} questions)</button>
-  ${CATS.map((c,i)=>`<button class="sec" data-c="${i}">${c}${best["c"+i]!=null?" — meilleur : "+best["c"+i]+"%":""}</button>`).join("")}
-  ${isPro?"":`<button id="pro" class="gold">🔓 Débloquer Pro <span class="pro">${PRO_PRICE}</span></button>`}
-  <div class="muted">Meilleur examen : ${best.ex!=null?best.ex+"%":"—"}</div>`;
-  $("#ex").onclick=()=>start(null,20);
-  document.querySelectorAll("[data-c]").forEach(b=>b.onclick=()=>start(+b.dataset.c,99));
+  const pct=pctOf(st.a,st.c), total=Q.length, free=Math.ceil(total/5);
+  const av=avail(), d=av[(Number(today().replace(/-/g,""))%av.length)];
+  const doneToday=st.daily===today();
+  const nWrong=wrong.filter(i=>av.some(x=>x.i===i)).length;
+  const catPct=c=>{const v=st.cat[c];return v?pctOf(v[0],v[1])+"% de réussite":"Pas encore commencé"};
+  app.innerHTML=`
+  <div class="hero"><h2>${isPro?"Version Pro ✅":"Ta progression"}</h2>
+    <div class="stats">
+      <div><b>${st.streak||0}🔥</b><span>jour${st.streak>1?"s":""} de suite</span></div>
+      <div><b>${pct===null?"–":pct+"%"}</b><span>réussite</span></div>
+      <div><b>${st.a}</b><span>questions</span></div>
+    </div>
+  </div>
+  <button class="daily" id="daily"><span class="ic">${doneToday?"✅":"⭐"}</span><span>Question du jour<small>${doneToday?"Fait aujourd'hui, reviens demain !":"Une question par jour pour garder le rythme"}</small></span></button>
+  <div class="grid">
+    ${CATS.map((c,i)=>`<button class="tile" data-c="${i}"><span class="ic">${ICONS[i]}</span>${c}<small>${catPct(i)}</small></button>`).join("")}
+  </div>
+  <button class="line" id="ex"><span class="ic">📝</span><span>Examen blanc<small>20 questions mélangées</small></span><span class="go">›</span></button>
+  <button class="line ${isPro?"":"locked"}" id="chrono"><span class="ic">⏱️</span><span>Examen chronométré${isPro?"":'<span class="tag">PRO</span>'}<small>20 questions en 30 minutes, comme à l'examen</small></span><span class="go">›</span></button>
+  <button class="line" id="err"><span class="ic">🔁</span><span>Revoir mes erreurs<small>${nWrong?"Les questions où tu t'es trompé":"Rien à revoir pour l'instant"}</small></span>${nWrong?`<span class="cnt">${nWrong}</span>`:'<span class="go">›</span>'}</button>
+  <button class="line" id="fi"><span class="ic">📚</span><span>Fiches de révision<small>${isPro?FICHES.length+" fiches":FICHES.filter(f=>f.free).length+" gratuites sur "+FICHES.length}</small></span><span class="go">›</span></button>
+  <button class="line" id="stt"><span class="ic">📊</span><span>Mes statistiques<small>Ce que tu maîtrises, ce qu'il faut revoir</small></span><span class="go">›</span></button>
+  ${isPro?"":`<button id="pro" class="gold">🔓 Débloquer Pro — ${PRO_PRICE}<br><span style="font-weight:500;font-size:13px">${total} questions au lieu de ${free} · chrono · toutes les fiches</span></button>`}`;
+  app.insertAdjacentHTML("beforeend",'<div class="note" style="margin-top:14px">Support pédagogique basé sur le guide du Code de la route du Bénin (édition 2026). Les règles officielles peuvent évoluer : vérifie toujours auprès de ton auto-école agréée et de l\'ANaTT.</div>');
+  $("#daily").onclick=()=>{ if(doneToday){alert("Tu as déjà fait la question du jour. Reviens demain !");return} begin("daily",[d]) };
+  document.querySelectorAll("[data-c]").forEach(b=>b.onclick=()=>begin("cat",shuffle(av.filter(x=>x.cat===+b.dataset.c)),+b.dataset.c));
+  $("#ex").onclick=()=>begin("exam",shuffle(av).slice(0,20));
+  $("#chrono").onclick=()=>{ if(!isPro)return lock("L'examen chronométré est réservé à la version Pro."); begin("chrono",shuffle(av).slice(0,20)); };
+  $("#err").onclick=()=>{const ids=new Set(wrong);begin("errors",shuffle(av.filter(x=>ids.has(x.i))))};
+  $("#fi").onclick=fiches;
+  $("#stt").onclick=stats;
   if($("#pro"))$("#pro").onclick=proScreen;
 }
-function start(cat,n){
-  const p=shuffle(pool(cat)).slice(0,n);
-  if(!p.length){alert("Aucune question gratuite dans cette catégorie. Passe en Pro !");return proScreen()}
-  run={cat,qs:p,k:0,score:0};show();
+
+/* ---------- Quiz ---------- */
+function begin(mode,qs){
+  if(!qs.length){alert(mode==="errors"?"Bravo, tu n'as aucune erreur à revoir !":"Aucune question disponible ici.");return}
+  run={mode,qs,k:0,score:0,left:30*60,miss:[]};
+  if(mode==="chrono"){
+    stopTimer();
+    tmr=setInterval(()=>{
+      run.left--; const el=$("#tm"); if(el)el.textContent=fmt(Math.max(run.left,0));
+      if(run.left<=0){stopTimer();alert("⏱️ Temps écoulé !");result()}
+    },1000);
+  }
+  show();
 }
+const LABEL={cat:i=>CATS[i],exam:()=>"Examen blanc",chrono:()=>"Examen chronométré",errors:()=>"Mes erreurs",daily:()=>"Question du jour"};
 function show(){
   setScreen("quiz");
   const x=run.qs[run.k];
   const order=shuffle(x.o.map((t,i)=>({t,i})));
-  app.innerHTML=`<div class="bar"><i style="width:${run.k/run.qs.length*100}%"></i></div>
-  <div class="muted">Question ${run.k+1} / ${run.qs.length}</div>
-  <div class="card">${sign(x.s)}<div class="q">${x.q}</div>${order.map(o=>`<button class="opt" data-i="${o.i}">${o.t}</button>`).join("")}<div id="fb"></div></div>`;
+  const name=run.mode==="cat"?CATS[x.cat]:LABEL[run.mode]();
+  app.innerHTML=`<div class="row"><div class="muted">${name} · ${run.k+1}/${run.qs.length}</div>${run.mode==="chrono"?`<div class="timer" id="tm">${fmt(Math.max(run.left,0))}</div>`:""}</div>
+  <div class="bar"><i style="width:${run.k/run.qs.length*100}%"></i></div>
+  <div class="card">${sign(x.s)}<div class="q">${esc(x.q)}</div>${order.map(o=>`<button class="opt" data-i="${o.i}">${esc(o.t)}</button>`).join("")}<div id="fb"></div></div>`;
   document.querySelectorAll(".opt").forEach(b=>b.onclick=()=>answer(b,x));
 }
 function answer(b,x){
-  const ok=+b.dataset.i===x.a; if(ok)run.score++;
+  const ok=+b.dataset.i===x.a; if(ok)run.score++; else run.miss.push(x.i);
+  record(x,ok);
+  if(run.mode==="daily"){st.daily=today();save()}
   document.querySelectorAll(".opt").forEach(o=>{o.disabled=true;if(+o.dataset.i===x.a)o.classList.add("ok")});
   if(!ok)b.classList.add("ko");
-  $("#fb").innerHTML=`<div class="exp">${ok?"✅ Bonne réponse. ":"❌ Mauvaise réponse. "}${x.e}</div><button id="nx">${run.k+1<run.qs.length?"Suivant →":"Voir mon résultat"}</button>`;
+  const last=run.k+1>=run.qs.length;
+  $("#fb").innerHTML=`<div class="exp">${ok?"✅ Bonne réponse. ":"❌ Mauvaise réponse. "}${esc(x.e)}</div><button id="nx">${last?"Voir mon résultat":"Suivant →"}</button>`;
   $("#nx").onclick=()=>{run.k++;run.k<run.qs.length?show():result()};
 }
 function result(){
-  setScreen("result");
-  const pct=Math.round(run.score/run.qs.length*100), win=pct>=PASS*100;
-  const key=run.cat==null?"ex":"c"+run.cat; if(best[key]==null||pct>best[key]){best[key]=pct;ls.set("best",best)}
-  const cat=run.cat;
-  app.innerHTML=`<div class="card"><div class="big">${run.score}/${run.qs.length}</div>
-  <div class="muted" style="font-size:18px">${pct}% — ${win?"🎉 Réussi !":"💪 Continue, tu y es presque"}</div></div>
-  <button id="again">Recommencer</button><button class="sec" id="h">← Menu</button>
+  stopTimer(); setScreen("result");
+  const n=run.qs.length, pct=Math.round(run.score/n*100), win=pct>=PASS*100, mode=run.mode;
+  const key=mode==="cat"?"c"+run.qs[0].cat:(mode==="exam"||mode==="chrono")?mode:null;
+  if(key&&(best[key]==null||pct>best[key])){best[key]=pct;ls.set("best",best)}
+  const url=location.origin+location.pathname.replace(/index\.html$/,"");
+  const share="J'ai eu "+run.score+"/"+n+" ("+pct+"%) au quiz Code de la route Bénin 🚦 Teste-toi aussi : "+url;
+  const qs=run.qs.slice(), cat=mode==="cat"?run.qs[0].cat:null;
+  const nWrong=wrong.filter(i=>avail().some(x=>x.i===i)).length;
+  app.innerHTML=`<div class="card"><div class="big">${run.score}/${n}</div>
+  <div class="muted" style="font-size:18px">${pct}% — ${win?"🎉 Réussi !":"💪 Continue, tu y es presque"}</div>
+  <div class="bar g"><i style="width:${pct}%"></i></div>${(mode==="exam"||mode==="chrono")?'<div class="muted">Barème de l\'examen : 14/20 minimum</div>':""}${key&&best[key]!=null?`<div class="muted">Meilleur score : ${best[key]}%</div>`:""}</div>
+  ${run.miss.length?`<button id="rev">🔁 Revoir mes ${run.miss.length} erreur${run.miss.length>1?"s":""}</button>`:""}
+  ${mode==="daily"?"":`<button class="sec" id="again">Recommencer</button>`}
+  <a class="btn" style="background:#25D366" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(share)}">📲 Partager mon score sur WhatsApp</a>
+  <button class="sec" id="h">← Menu</button>
   ${isPro?"":`<button id="pro" class="gold">🔓 Plus de questions avec Pro</button>`}`;
-  $("#again").onclick=()=>start(cat,cat==null?20:99);$("#h").onclick=()=>goHome(false);
+  if($("#rev"))$("#rev").onclick=()=>{const ids=new Set(run.miss);begin("errors",shuffle(allQ().filter(x=>ids.has(x.i)&&avail().some(a=>a.i===x.i))))};
+  if($("#again"))$("#again").onclick=()=>{
+    if(mode==="chrono")begin("chrono",shuffle(avail()).slice(0,20));
+    else if(mode==="exam")begin("exam",shuffle(avail()).slice(0,20));
+    else if(mode==="cat")begin("cat",shuffle(avail().filter(x=>x.cat===cat)));
+    else if(mode==="errors"){const ids=new Set(wrong);begin("errors",shuffle(avail().filter(x=>ids.has(x.i))))}
+    else goHome(false);
+  };
+  $("#h").onclick=()=>goHome(false);
   if($("#pro"))$("#pro").onclick=proScreen;
+}
+
+/* ---------- Fiches ---------- */
+function fiches(){
+  setScreen("fiches");
+  app.innerHTML=`<div class="h1">📚 Fiches de révision</div>
+  ${FICHES.map((f,i)=>`<button class="line ${f.free||isPro?"":"locked"}" data-f="${i}"><span class="ic">${f.ic}</span><span>${f.t}${f.free||isPro?"":'<span class="tag">PRO</span>'}</span><span class="go">›</span></button>`).join("")}
+  ${isPro?"":`<button id="pro" class="gold">🔓 Débloquer toutes les fiches — ${PRO_PRICE}</button>`}`;
+  document.querySelectorAll("[data-f]").forEach(b=>b.onclick=()=>fiche(+b.dataset.f));
+  if($("#pro"))$("#pro").onclick=proScreen;
+}
+function fiche(i){
+  const f=FICHES[i];
+  if(!f.free&&!isPro)return lock("Cette fiche est réservée à la version Pro.");
+  setScreen("fiche");
+  const next=FICHES[i+1];
+  app.innerHTML=`<div class="card fiche"><div class="h1">${f.ic} ${f.t}</div>${f.h}</div>
+  <div class="note">Support pédagogique : vérifie toujours auprès de ton auto-école agréée et de l'ANaTT.</div><button id="tq">🎯 M'entraîner</button>${next?`<button class="sec" id="nf">Fiche suivante : ${next.t}</button>`:""}`;
+  $("#tq").onclick=()=>{const av=avail();begin("exam",shuffle(av).slice(0,10))};
+  if($("#nf"))$("#nf").onclick=()=>fiche(i+1);
+}
+
+/* ---------- Statistiques ---------- */
+function stats(){
+  setScreen("stats");
+  const pct=pctOf(st.a,st.c);
+  const rows=CATS.map((c,i)=>{const v=st.cat[i]||[0,0],p=pctOf(v[0],v[1]);
+    return `<div class="cb"><div class="row"><span>${ICONS[i]} ${c}</span><span>${p===null?"–":p+"%"}</span></div><div class="bar g"><i style="width:${p||0}%"></i></div><div class="note" style="text-align:left;margin:0">${v[0]} réponse${v[0]>1?"s":""}</div></div>`}).join("");
+  const worst=CATS.map((c,i)=>({c,i,v:st.cat[i]})).filter(x=>x.v&&x.v[0]>=3).sort((a,b)=>pctOf(a.v[0],a.v[1])-pctOf(b.v[0],b.v[1]))[0];
+  app.innerHTML=`<div class="h1">📊 Mes statistiques</div>
+  <div class="card"><div class="stats" style="color:#fff"><div style="background:var(--g)"><b>${pct===null?"–":pct+"%"}</b><span>réussite</span></div><div style="background:var(--g)"><b>${st.a}</b><span>réponses</span></div><div style="background:var(--g)"><b>${st.streak||0}🔥</b><span>jours de suite</span></div></div></div>
+  <div class="card"><b>Par thème</b><div style="margin-top:10px">${rows}</div>
+  ${worst?`<div class="exp">À travailler en priorité : <b>${worst.c}</b> (${pctOf(worst.v[0],worst.v[1])}%).</div>`:`<div class="note">Réponds à quelques questions par thème pour voir où tu dois progresser.</div>`}</div>
+  <div class="card"><b>Meilleurs scores</b><div class="muted" style="text-align:left">Examen blanc : ${best.exam!=null?best.exam+"%":"–"}<br>Examen chronométré : ${best.chrono!=null?best.chrono+"%":"–"}</div></div>
+  <button class="ghost" id="rs">Effacer ma progression</button>`;
+  $("#rs").onclick=()=>{ if(confirm("Effacer toute ta progression ?")){st={a:0,c:0,cat:{},last:"",streak:0,daily:""};wrong=[];best={};ls.set("best",best);save();stats()} };
 }
 
 /* ---------- Paiement Mobile Money (Kkiapay) ---------- */
