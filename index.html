@@ -76,10 +76,11 @@ input{width:100%;padding:12px;border:2px solid #d9dfd9;border-radius:10px;font-s
 <main id="app"></main>
 <script>
 /* ============ CONFIG (à modifier) ============ */
-const WHATSAPP   = "2290199965119";   // ton numéro WhatsApp (sans +)
+const WHATSAPP   = ["99965119","01","229"].reverse().join(""); // ton numéro WhatsApp (indicatif + numéro, sans +)
 const PRO_PRICE  = "1 000 FCFA";      // prix affiché
 const PRO_AMOUNT = 1000;              // prix réel envoyé au paiement (en FCFA)
 const KKIAPAY_KEY = "a9dd65bae7948c8479a2672bb60d7df1696e0ea2"; // clé PUBLIQUE Kkiapay
+const AUTO_PAY   = false;            // false = paiement automatique caché (vente par code WhatsApp) ; true = affiche le bouton Payer
 const FEDAPAY_KEY = "pk_sandbox_JZ0EQgZ6il4ZZ4BesseAnVML"; // clé PUBLIQUE FedaPay (pk_sandbox_ = test, pk_live_ = réel)
 const FEDAPAY_ENV = "sandbox";        // "sandbox" = test ; "live" = vrais paiements
 const SANDBOX    = true;              // true = test sans vrai argent ; mets false quand ton compte Kkiapay est validé
@@ -750,18 +751,19 @@ function initFeda(){
 function proScreen(){
   setScreen("pro");
   const msg=encodeURIComponent("Bonjour, je veux le code Pro de l'app Code Route Bénin ("+PRO_PRICE+").");
-  const auto=!!(FEDAPAY_KEY||KKIAPAY_KEY);
+  const auto=AUTO_PAY&&!!(FEDAPAY_KEY||KKIAPAY_KEY);
   app.innerHTML=`<div class="card"><div class="q">Version Pro — ${PRO_PRICE}</div>
-  <p>✔ Toutes les ${Q.length} questions<br>✔ Tous les panneaux illustrés<br>✔ Mises à jour futures<br>✔ Paiement par Mobile Money (MTN / Moov)</p></div>
+  <p>✔ Les ${Q.length} questions (au lieu de ${Math.ceil(Q.length/5)})<br>✔ Examen chronométré<br>✔ Toutes les fiches de révision<br>✔ Revoir toutes tes erreurs<br>✔ Mises à jour futures</p></div>
   ${auto?`<button id="pay" class="gold">📱 Payer ${PRO_PRICE} par Mobile Money</button>
   <div class="note">Paiement sécurisé. Le Pro s'active automatiquement dès que le paiement est confirmé.${(FEDAPAY_KEY?FEDAPAY_ENV!=="live":SANDBOX)?" <b>(Mode test : aucun argent réel)</b>":""}</div><hr class="sep">`:""}
-  <div class="note">${auto?"Un problème de paiement ou un code reçu ?":"Pour acheter, écris-nous sur WhatsApp, puis entre ton code :"}</div>
-  <a class="btn" style="background:#25D366" href="https://wa.me/${WHATSAPP}?text=${msg}" target="_blank" rel="noopener">💬 WhatsApp</a>
+  ${auto?'<div class="note">Un problème de paiement ou un code reçu ?</div>':`<div class="card" style="font-size:15px;line-height:1.6"><b>Comment acheter ?</b><br>1️⃣ Appuie sur « Acheter mon code sur WhatsApp »<br>2️⃣ Paie ${PRO_PRICE} par Mobile Money (MTN / Moov)<br>3️⃣ Reçois ton code et tape-le ci-dessous</div>`}
+  <button id="wa" style="background:#25D366">💬 Acheter mon code sur WhatsApp</button>
   <input id="code" placeholder="Entre ton code Pro" autocapitalize="characters">
   <button id="val" class="sec">Valider le code</button>`;
   if(auto){
     if(FEDAPAY_KEY)initFeda(); else $("#pay").onclick=pay;
   }
+  $("#wa").onclick=()=>{window.open("https://wa.me/"+WHATSAPP+"?text="+msg,"_blank","noopener")};
   $("#val").onclick=()=>{const c=$("#code").value.trim().toUpperCase();
     if(PRO_CODES.includes(c)){unlock("code")}else alert("Code invalide")};
 }
